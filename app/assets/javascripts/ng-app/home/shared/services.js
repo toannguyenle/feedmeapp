@@ -23,12 +23,18 @@ angular.module('feedmeApp')
 
     // GET PRODUCT
     getProduct: function(userAddress, budget){
-      console.log(userAddress, budget);
-      var promise = $http.get('/products/', {ordrin: {ordrin_zip: userAddress.postal_code, ordrin_city: userAddress.locality, ordrin_addr: (userAddress.street_number + ' ' + userAddress.route), ordrin_budget: budget}})
+      // console.log(userAddress);
+      var ordrin_params = {
+        ordrin_zip: userAddress.postal_code,
+        ordrin_city: userAddress.locality,
+        ordrin_addr: (userAddress.street_number + ' ' + userAddress.route),
+        ordrin_budget: budget};
+    
+      console.log(ordrin_params);
+      var promise = $http.post('/api/products/', ordrin_params)
       .then(function(response){
         return response;
       });
-      console.log(promise);
       return promise;
     },
     // ADD PRODUCT
